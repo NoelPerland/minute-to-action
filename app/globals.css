@@ -159,3 +159,5 @@
 @media(min-width:601px){.minutes.workspace .list-toolbar input,.minutes.workspace .filters select{font-size:14px}}
 @media(max-width:600px){.editorial-copy h1{font-size:clamp(54px,13vw,68px)}}
 @media(max-width:600px){.minutes.workspace .sidebar nav button{min-height:44px}.minutes.workspace .work-header .account-trigger{min-height:44px;font-size:12px}}
+
+.minutes.workspace .record-list .list-message{font-size:14px;line-height:1.5}.minutes.workspace .record-list .list-message strong{display:block;font-family:Newsreader,Georgia,serif;font-size:27px;font-weight:500}.minutes.workspace .record-list .list-message p{margin:6px 0 16px}.minutes.workspace .record-list .list-message button{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;text-underline-offset:4px}
