@@ -3,7 +3,7 @@
 Read README.md and `.env.example`. This is a standalone product, not the portfolio homepage.
 
 - Use Node24, `npm ci`, `npm test`, `npm run build`. Start with `lib/product.ts`, `lib/domain.ts`, `lib/server.ts`, `lib/auth.ts`, `app/api/records/route.ts` and `app/workspace/workspace.tsx`.
-- Preserve the working-journal design: ivory, navy, muted yellow and restrained serif headings. Keep the meeting document and cross-meeting action board distinct.
+- Preserve the working-journal design: warm paper, charcoal, muted green and restrained serif headings. Keep the meeting document and cross-meeting action board distinct.
 - Never invent owners, deadlines or decisions absent from source notes. Preserve explicit Unassigned fields and editable AI output.
 - Real Groq generation stays server-side, bounded and Zod-validated. Provider failures retain input and never return fake generated results.
 - Supabase is shared with Reply Desk, the portfolio and an unrelated food tracker. Never reset tables, weaken RLS or touch food_entries.
