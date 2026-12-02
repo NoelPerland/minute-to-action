@@ -1,8 +1,10 @@
 # Minute to Action design
 
-- Role: turn rough notes into editable decisions, actions and open questions, then keep a working journal.
-- Voice: precise and honest. Unknown owners and dates remain unknown; AI drafts remain reviewable.
-- Type: Newsreader for document/editorial titles, DM Sans for controls, IBM Plex Mono for actual metadata.
-- Color: paper and navy with restrained lime cues. The meeting document and action board remain distinct.
-- Layout: real note-to-draft example on the public page; task and document content lead inside the workspace.
-- Motion: transformation and explicit state changes only; reduced motion remains readable.
+- Role: turn rough notes into editable decisions, actions and open questions; keep the working journal and cross-meeting board distinct.
+- Voice: specific and honest. Unknown owners and dates stay unknown. Illustrative examples are clearly labeled.
+- Type: oversized Newsreader editorial headlines, DM Sans controls and reading. Monospace only for useful metadata.
+- Color: warm ivory, deep navy, acid-yellow interaction accents. Calm paper editing surfaces.
+- Landing: said-to-done transformation, unnumbered method, actual workspace screenshot with fictional content, then product boundaries.
+- Workspace: readable journal index, clear selected rows, legible editing fields and action board. No decorative numbered labels.
+- Motion: one user-triggered transformation reveal; reduced motion shows the same content without animation.
+- Numbers: dates, counts, limits and useful data remain; decorative sequence numbers and letter indexes do not.

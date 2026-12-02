@@ -46,6 +46,24 @@ try {
   await page.addInitScript(() => { Storage.prototype.setItem = () => { throw new DOMException("Test: storage full", "QuotaExceededError"); }; });
   await page.route("**/api/records**", route => route.fulfill({ status: route.request().method() === "GET" ? 200 : 503, contentType: "application/json", body: route.request().method() === "GET" ? "[]" : JSON.stringify({ error: "Provider unavailable" }) }));
   await page.route("**/api/auth", route => route.fulfill({ contentType: "application/json", body: JSON.stringify({ email: null, signupEnabled: false }) }));
+  if (!portfolio) {
+    await page.goto(base);
+    await page.locator(".journal-showcase img").scrollIntoViewIfNeeded();
+    await page.locator(".journal-showcase img").evaluate(image => image.decode());
+    assert(await page.locator(".journal-showcase img").evaluate(image => image.complete && image.naturalWidth > 0), "Workspace preview must load");
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Landing must fit ${width}px`);
+    }
+    const action = page.getByRole("button", { name: "Action", exact: true });
+    await action.focus();
+    await page.keyboard.press("Enter");
+    assert.equal(await action.getAttribute("aria-pressed"), "true");
+    assert.match(await page.locator(".demo-result-body").innerText(), /Finish mobile navigation/);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    assert.equal(await page.locator(".demo-result-body").evaluate(el => getComputedStyle(el).animationName), "none");
+    await page.setViewportSize({ width: 1440, height: 900 });
+  }
   const warns = () => page.evaluate(() => { const event = new Event("beforeunload", { cancelable: true }); window.dispatchEvent(event); return event.defaultPrevented; });
   for (const path of portfolio ? ["/projects/support-desk", "/projects/meeting-notes"] : ["/workspace"]) {
     await page.goto(base + path);
