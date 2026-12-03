@@ -154,3 +154,11 @@ html[data-theme="dark"] .minutes { --surface:#242d26; --muted:#b7c5b8; --line:#4
   .how-it-works dl { grid-template-columns:1fr; }
   .minutes.workspace .header-actions .theme-choice { font-size:12px; }
 }
+
+.minutes.workspace .board-review { margin-bottom:28px;max-width:680px; }
+.minutes.workspace .board-review h2 { font-size:26px;margin:0 0 6px;letter-spacing:-.02em; }
+.minutes.workspace .board-review p { color:var(--muted);font-size:15px;line-height:1.55;margin:0 0 18px; }
+.action-focus { display:flex;flex-wrap:wrap;gap:8px; }
+.action-focus button { min-height:44px;padding:10px 15px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-weight:600; }
+.action-focus button:hover { text-decoration:underline;text-underline-offset:4px; }
+.action-focus button[aria-pressed="true"] { background:var(--accent);border-color:var(--accent);color:var(--on-accent); }

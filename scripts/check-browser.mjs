@@ -94,6 +94,32 @@ try {
     await page.waitForTimeout(100);
     assert.equal(await warns(), false, "Empty draft must not warn");
   }
+  if (!portfolio) {
+    const fixture = { id: "64c9c4af-87b0-4809-947d-50fd17a21fca", kind: "meeting-notes", source: "Fictional review meeting", state: "Reviewed", created_at: "2026-12-03T09:00:00Z", result: { title: "Review fixture", summary: "Fictional work for checking filters.", decisions: [], questions: [], actions: [
+      { task: "Agree the follow-up", owner: "Unassigned", due: "Not specified", done: false },
+      { task: "Check the draft", owner: "Maya", due: "Friday", done: false },
+      { task: "Finished work", owner: "Unassigned", due: "Not specified", done: true, status: "Done" }
+    ] } };
+    await page.route("**/api/records**", route => route.fulfill({ json: [fixture] }));
+    await page.goto(base + "/workspace");
+    await page.locator(".record-card").waitFor();
+    await page.getByRole("button", { name: /Action board/ }).click();
+    assert.equal(await page.locator(".board-row").count(), 3);
+    for (const focus of ["Needs owner", "Needs date"]) {
+      await page.getByRole("button", { name: focus, exact: true }).click();
+      assert.equal(await page.locator(".board-row").count(), 1, "Review must exclude completed work and preserve relative dates");
+      assert.match(await page.locator(".board-row").innerText(), /Agree the follow-up/);
+    }
+    await page.getByLabel("Search actions").fill("missing result");
+    await page.getByRole("button", { name: "Show all actions", exact: true }).click();
+    assert.equal(await page.locator(".board-row").count(), 3);
+    assert.equal(await page.getByLabel("Search actions").inputValue(), "");
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Action review must fit mobile");
+    await page.getByRole("button", { name: "Needs owner", exact: true }).focus();
+    await page.keyboard.press("Enter");
+    assert.equal(await page.getByRole("button", { name: "Needs owner", exact: true }).getAttribute("aria-pressed"), "true");
+  }
   assert.deepEqual(errors, [], "Browser runtime errors");
   console.log("PASS: blocked-storage draft guard, provider failure retains input/retry, empty draft cleanup" + (portfolio ? ", canceled discard in both tools." : "."));
   console.log("Mocked APIs only: no live AI, database, account, or isolation verification claimed.");
