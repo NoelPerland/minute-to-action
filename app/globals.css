@@ -162,3 +162,6 @@ html[data-theme="dark"] .minutes { --surface:#242d26; --muted:#b7c5b8; --line:#4
 .action-focus button { min-height:44px;padding:10px 15px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-weight:600; }
 .action-focus button:hover { text-decoration:underline;text-underline-offset:4px; }
 .action-focus button[aria-pressed="true"] { background:var(--accent);border-color:var(--accent);color:var(--on-accent); }
+
+.add-meeting-action { margin: 0 0 16px; }
+.action-editor .text-link { margin: 4px 0 12px; }

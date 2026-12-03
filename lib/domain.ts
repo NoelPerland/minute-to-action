@@ -151,3 +151,14 @@ export function isOverdue(due: string, now = new Date()) {
 
 }
 
+
+export function followUpAgenda(meeting: Meeting) {
+  const followUps = meeting.actions.filter(action => !action.done);
+  return [
+    "Follow-up · " + meeting.title,
+    ...(followUps.length ? ["", "Open actions", ...followUps.map(action =>
+      "- " + action.task + " (" + action.owner + ", " + action.due + ")")] : []),
+    ...(meeting.questions.some(question => question.trim()) ? ["", "Questions to resolve", ...meeting.questions.filter(question => question.trim()).map(question => "- " + question)] : []),
+    ...(!followUps.length && !meeting.questions.some(question => question.trim()) ? ["", "No open actions or questions."] : []),
+  ].join("\n");
+}
