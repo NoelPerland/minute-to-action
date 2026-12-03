@@ -1,36 +1,40 @@
 import Link from "next/link";
 import HeroDemo from "./hero-demo";
+import ThemeToggle from "./theme-toggle";
 
 export default function Home() {
   return (
     <main className="minutes quiet-home">
       <header className="site-nav">
-        <Link className="brand" href="/" aria-label="Minute to Action home">
-          <span className="brand-icon" aria-hidden="true">m/</span>
-          Minute to Action
-        </Link>
-        <Link className="header-link" href="/workspace">Open workspace</Link>
+        <Link className="brand" href="/">Minute to Action</Link>
+        <nav aria-label="Main navigation">
+          <a href="#how">How it works</a>
+          <a href="#example">Example</a>
+        </nav>
+        <div className="site-actions">
+          <ThemeToggle />
+          <Link className="button accent" href="/workspace">Open workspace</Link>
+        </div>
       </header>
 
       <section className="product-lead" aria-labelledby="hero-title">
-        <h1 id="hero-title">Turn meeting notes<br className="desktop-break" /> into next steps.</h1>
-        <p>Paste your notes. Review the decisions, who owns each action, and what’s still open.</p>
+        <h1 id="hero-title">Turn meeting notes into next steps.</h1>
+        <p>Paste your notes and get a draft of the decisions, action items, and questions still open.</p>
         <Link className="button accent" href="/workspace">Start with your notes</Link>
       </section>
 
-      <div className="product-example">
-        <HeroDemo />
-      </div>
+      <section className="how-it-works" id="how">
+        <h2>How it works</h2>
+        <dl>
+          <div><dt>Paste your notes</dt><dd>Rough notes are fine. You can try it as a guest.</dd></div>
+          <div><dt>Review the draft</dt><dd>Edit decisions and tasks. Add owners or dates when you know them.</dd></div>
+          <div><dt>Follow up</dt><dd>Track tasks on the action board, or export the handoff as Markdown or CSV.</dd></div>
+        </dl>
+      </section>
 
-      <section className="journal-showcase" aria-labelledby="journal-title">
-        <div className="journal-heading">
-          <h2 id="journal-title">A place to follow up.</h2>
-          <p>Reopen a meeting to edit the draft, see tasks across meetings on the action board, or export the handoff as Markdown or CSV.</p>
-        </div>
-        <figure>
-          <img src="/workspace-preview.png" width="1440" height="1000" alt="The workspace showing an editable launch meeting, its decisions, and an action assigned to Maya" loading="lazy" />
-          <figcaption>Workspace shown with a fictional meeting.</figcaption>
-        </figure>
+      <section className="product-example" id="example">
+        <h2>Try an example</h2>
+        <HeroDemo />
       </section>
 
       <footer className="quiet-footer">

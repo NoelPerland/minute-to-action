@@ -48,9 +48,9 @@ try {
   await page.route("**/api/auth", route => route.fulfill({ contentType: "application/json", body: JSON.stringify({ email: null, signupEnabled: false }) }));
   if (!portfolio) {
     await page.goto(base);
-    await page.locator(".journal-showcase img").scrollIntoViewIfNeeded();
-    await page.locator(".journal-showcase img").evaluate(image => image.decode());
-    assert(await page.locator(".journal-showcase img").evaluate(image => image.complete && image.naturalWidth > 0), "Workspace preview must load");
+    await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Example" }).click();
+    await page.getByRole("heading", { name: "Try an example" }).waitFor();
+    assert.equal(await page.locator(".quiet-home img").count(), 0);
     for (const width of [1440, 390, 320]) {
       await page.setViewportSize({ width, height: 900 });
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Landing must fit ${width}px`);
